@@ -67,8 +67,6 @@ h1, h2, h3 { font-weight: 500; }
 /* ---------- You already have a website? ---------- */
 .check { padding: 40px 0 150px; }
 .check .wrap { display: grid; gap: 44px; justify-items: start; }
-.check .btn { background: var(--lack); color: #fff; }
-.check .btn:hover { background: var(--blue); }
 
 @keyframes wipe-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 

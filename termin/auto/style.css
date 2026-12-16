@@ -1,0 +1,171 @@
+:root{--accent:#14307f;--on-accent:#ffffff;--panel:#14307f;--on-panel:#ffffff}
+/* The booking page. The colours --accent, --on-accent, --panel and --on-panel come from the business's config,
+   above this file. Font: Barlow, SIL Open Font License. It has no Cyrillic, so uk and ru use the system font. */
+@font-face { font-family: Barlow; src: url("barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Barlow; src: url("barlow-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+html {
+  --ground: #ffffff; --ink: #12161f; --soft: #596072; --rule: #dde0e8; --tint: #f2f3f7; --wrong: #b3261e;
+  --tint: color-mix(in srgb, var(--accent) 6%, #ffffff); --rule: color-mix(in srgb, var(--accent) 16%, #ffffff);
+  --act: var(--accent); --gut: 24px; --round: 8px;
+  --font: Barlow, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light; background: var(--ground); -webkit-text-size-adjust: 100%;
+}
+html.dark {
+  --ground: #101114; --ink: #f3f3f5; --soft: #a9acb6; --rule: #33353d; --tint: #1c1e23; --wrong: #ff9d8f; --act: var(--ink);
+  color-scheme: dark;
+}
+html:lang(uk), html:lang(ru) { --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin: 0; color: var(--ink); font: 400 17px/1.45 var(--font); }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-underline-offset: 3px; }
+b { font-weight: 600; }
+:focus-visible { outline: 3px solid var(--act); outline-offset: 2px; border-radius: var(--round); }
+.panel :focus-visible { outline-color: currentColor; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The panel: painted in the business's colour, with one bar of studio light on it */
+.panel {
+  position: relative; display: flex; flex-direction: column; padding: 0 var(--gut) 36px; color: var(--on-panel);
+  background: linear-gradient(112deg, transparent 46%, rgb(255 255 255 / .05) 52%, rgb(255 255 255 / .17) 60%, rgb(255 255 255 / .05) 61%, transparent 78%) var(--panel);
+}
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.name { font-size: 20px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+nav { display: flex; margin-right: -9px; font-size: 15px; }
+nav a { position: relative; padding: 10px 9px; text-decoration: none; }
+nav a[aria-current] { font-weight: 600; }
+nav a[aria-current]::after { content: ""; position: absolute; inset: auto 9px 7px; height: 2px; background: currentColor; }
+h1 { margin-top: 46px; font-size: clamp(32px, 9vw, 42px); font-weight: 600; line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; }
+html:lang(uk) h1, html:lang(ru) h1 { font-size: clamp(28px, 7.7vw, 36px); line-height: 1.12; }
+
+/* What is answered so far */
+.answers { margin-top: 30px; }
+.answers div { display: grid; grid-template-columns: 5.6em 1fr; gap: 0 12px; padding: 14px 0; border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+.answers dt { padding-top: 2px; font-size: 15px; }
+.answers dd { min-width: 0; overflow-wrap: anywhere; }
+.answers div:last-child { padding-bottom: 0; }
+.answers b { display: block; font-size: 18px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.answers span:not(.sr) { display: block; font-size: 15px; }
+.answers a { display: block; margin: -14px 0; padding: 16px 0 16px 16px; font-size: 15px; }
+/* in the steps the value says it all: the label is only read aloud */
+.panel > .answers div { grid-template-columns: 1fr auto; }
+.panel > .answers dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.panel > .answers b { font-size: 20px; }
+
+/* Three steps: how far it is */
+.steps { position: absolute; inset: 72px var(--gut) auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: 3px; }
+.steps i { background: color-mix(in srgb, currentColor 26%, transparent); }
+.step-1 .steps i:nth-child(1), .step-2 .steps i:nth-child(-n+2), .step-3 .steps i { background: currentColor; }
+
+main { padding: 36px var(--gut) 64px; }
+.lead { max-width: 32em; margin-bottom: 22px; text-wrap: pretty; }
+.small { max-width: 34em; margin-top: 20px; color: var(--soft); font-size: 15px; }
+.notice { margin-bottom: 22px; padding: 12px 14px; border-radius: var(--round); background: var(--tint); font-weight: 600; }
+
+/* Services */
+.services { margin-top: -24px; }
+.services li + li { border-top: 1px solid var(--rule); }
+.services a { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; margin-inline: calc(var(--gut) * -1); padding: 26px var(--gut); text-decoration: none; }
+.services b { grid-column: 1; font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }
+.services .price { grid-column: 2; grid-row: 1 / span 3; align-self: start; min-width: 78px; padding: 9px 12px; border-radius: var(--round); background: var(--act); color: var(--on-accent); font-size: 18px; font-weight: 600; line-height: 1.3; text-align: center; font-variant-numeric: tabular-nums; }
+.services .about, .services .long { grid-column: 1; color: var(--soft); font-size: 16px; line-height: 1.4; }
+.services .long { margin-top: 4px; color: var(--ink); font-size: 15px; }
+
+/* Days and times */
+.days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.days a { display: block; padding: 12px 0; border-radius: var(--round); background: var(--tint); text-align: center; text-decoration: none; font-size: 19px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.days span { display: block; color: var(--soft); font-size: 15px; font-weight: 400; }
+.days a[aria-current] { background: var(--act); color: var(--on-accent); }
+.days a[aria-current] span { color: inherit; }
+.part { margin: 40px 0 14px; color: var(--soft); font-size: 15px; font-weight: 400; }
+.day-name { margin-top: 28px; font-size: 21px; font-weight: 600; }
+.times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.time { min-height: 60px; padding: 17px 0; border: 1px solid var(--rule); border-radius: var(--round); background: var(--ground); color: inherit; font: 600 19px/24px var(--font); font-variant-numeric: tabular-nums; text-align: center; text-decoration: none; cursor: pointer; }
+
+/* Details */
+.field { margin-bottom: 30px; }
+.field label { display: block; margin-bottom: 10px; font-weight: 600; }
+.field input { width: 100%; height: 60px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--ink) 48%, var(--ground)); border-radius: var(--round); background: var(--ground); color: inherit; font: inherit; font-size: 18px; }
+.field input:focus { border-color: var(--act); outline: 2px solid var(--act); outline-offset: -1px; }
+.note { display: block; margin-top: 8px; color: var(--soft); font-size: 15px; }
+.wrong input { border: 2px solid var(--wrong); }
+.wrong .note { color: var(--wrong); }
+.trap { position: absolute; left: -9999px; }
+
+.main, .second { display: block; width: 100%; min-height: 60px; padding: 17px 18px; border: 1px solid transparent; border-radius: var(--round); font: 600 18px/24px var(--font); text-align: center; text-decoration: none; cursor: pointer; }
+.main { background: var(--act); color: var(--on-accent); }
+.second { border-color: var(--rule); background: var(--ground); color: inherit; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 32px; }
+.actions .main { grid-column: 1 / -1; }
+.plain { display: inline-block; margin-top: 12px; padding: 10px 0; }
+
+/* Booked: the panel is the appointment */
+.booked h1 { font-size: clamp(27px, 7.4vw, 32px); }
+.ticket { position: relative; }
+.status { position: absolute; top: 34px; right: 0; padding: 4px 12px; border: 1px solid; border-radius: var(--round); font-size: 15px; font-weight: 600; }
+.when { margin-top: 32px; font-size: 22px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.when b { display: block; margin-left: -.04em; font-size: clamp(92px, 29vw, 128px); line-height: .92; letter-spacing: -.045em; }
+.when span { display: block; margin-top: 8px; font-size: 18px; font-weight: 400; }
+.cancelled .when b { text-decoration: line-through; text-decoration-thickness: 5px; }
+
+/* Demo: what the owner gets */
+.owner { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--rule); }
+.owner h2 { margin-bottom: 14px; font-size: 21px; font-weight: 600; line-height: 1.25; }
+.bubble { max-width: 400px; font-size: 16px; }
+.bubble p:first-child { padding: 14px 16px; border-radius: 14px 14px 4px 4px; background: var(--tint); }
+.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 4px; }
+.keys span { padding: 10px; border-radius: 4px; background: var(--tint); font-size: 15px; font-weight: 600; text-align: center; }
+.keys span:last-child:nth-child(odd) { grid-column: 1 / -1; border-radius: 4px 4px 14px 14px; }
+.keys span:last-child:nth-child(2) { border-bottom-right-radius: 14px; }
+.keys span:first-child:nth-last-child(2) { border-bottom-left-radius: 14px; }
+
+footer { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: auto; padding: 28px var(--gut) 40px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 15px; }
+footer a { display: inline-block; padding: 4px 0; }
+footer p { padding: 4px 0; }
+footer p a { padding: 0; }
+.legal a { margin-right: 16px; }
+.demo { flex-basis: 100%; margin-bottom: 8px; color: var(--ink); }
+
+@media (hover: hover) {
+  .services a:hover { background: var(--tint); }
+  .days a:not([aria-current]):hover { background: var(--rule); }
+  .time:hover { border-color: var(--act); background: var(--act); color: var(--on-accent); }
+  .main:hover { filter: brightness(1.15); }
+  .second:hover { background: var(--tint); }
+}
+html.dark :is(.services .price, .days a[aria-current], .main) { background: var(--accent); }
+html.dark .time:hover { border-color: var(--accent); background: var(--accent); }
+
+@media (max-width: 349px) { html { --gut: 20px; } .answers div { grid-template-columns: 4.8em 1fr; } }
+
+/* Wide: the panel stands still on the left, the sheet scrolls on the right */
+@media (min-width: 860px) {
+  body { display: grid; grid-template: auto 1fr / minmax(380px, 42%) 1fr; }
+  .panel { grid-row: 1 / 3; position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 0 48px 40px; }
+  .top { min-height: 92px; }
+  .steps { inset: 92px 48px auto; }
+  .days { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+  h1 { margin-top: 9vh; font-size: clamp(44px, 4.6vw, 64px); }
+  html:lang(uk) h1, html:lang(ru) h1 { font-size: clamp(38px, 3.8vw, 52px); }
+  .booked h1 { margin-top: 5vh; font-size: 34px; }
+  .when b { font-size: clamp(104px, 11vw, 150px); }
+  main, footer { width: 100%; max-width: 720px; padding-inline: 56px; }
+  main { padding-top: 92px; }
+  .services { margin-top: -20px; }
+  .services a { margin-inline: -20px; padding-inline: 20px; border-radius: var(--round); }
+  .times { grid-template-columns: repeat(5, 1fr); }
+  .field input, .step-3 .main { max-width: 460px; }
+  footer { align-self: end; }
+}
+
+/* From step to step the panel grows with the answers instead of jumping. Browsers without this just load the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .panel { view-transition-name: panel; }
+  ::view-transition-group(panel) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  ::view-transition-old(panel), ::view-transition-new(panel) { height: 100%; object-fit: cover; object-position: top; }
+  .time, .days a, .second, .services a { transition: background-color .15s, border-color .15s; }
+}
