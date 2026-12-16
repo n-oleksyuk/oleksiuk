@@ -114,7 +114,7 @@ html:lang(uk) .mark { font-size: 20px; }
 .name { font-size: clamp(52px, 17.4vw, 76px); line-height: .92; letter-spacing: -.045em; }
 .claim { margin-top: 16px; max-width: 31em; font-size: 18px; line-height: 1.42; color: var(--on-lack-2); text-wrap: pretty; }
 .bay { margin: 0 calc(var(--gut) * -.7); touch-action: pan-y; cursor: ew-resize; }
-.acts { display: grid; grid-template-columns: 1fr 1.45fr; gap: 10px; }
+.acts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .acts .btn { padding: 0 12px; white-space: nowrap; }
 /* Status line: switches by itself while the car is cleaned */
 .run { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-weight: 500; font-size: 15px; line-height: 1.2; }
@@ -230,6 +230,13 @@ html:lang(uk) .mark { font-size: 20px; }
 .cost strong { font-weight: 600; font-size: clamp(58px, 18.5vw, 80px); line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cost s { margin-left: 10px; color: var(--ink-2); font-size: 21px; white-space: nowrap; }
 .cost span { display: block; margin-top: 10px; color: var(--ink-2); font-size: 17px; }
+/* What the monthly price covers */
+.care { margin-top: 130px; }
+.care h3 { font-size: clamp(32px, 8.4vw, 44px); line-height: 1.08; }
+.care dl { margin-top: 34px; border-bottom: 1px solid var(--rule); }
+.care dl div { padding: 24px 0 26px; border-top: 1px solid var(--rule); }
+.care dt { font-weight: 600; font-size: 21px; line-height: 1.25; letter-spacing: -.015em; }
+.care dd { margin-top: 8px; max-width: 31em; color: var(--ink-2); line-height: 1.58; text-wrap: pretty; }
 .fine { margin-top: 90px; max-width: 30em; font-size: 15px; color: var(--ink-2); }
 
 /* ---------- How it goes: the light runs from step to step ---------- */
@@ -244,6 +251,9 @@ html:lang(uk) .mark { font-size: 20px; }
 .when dt { font-weight: 600; font-size: clamp(29px, 7.8vw, 34px); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; transition: color .5s; }
 .when dd { margin-top: 12px; max-width: 24em; color: var(--ink-2); line-height: 1.58; text-wrap: pretty; transition: opacity .5s; }
 .js .when div:not(.on) dt { color: #858fab; }
+
+.ask { margin-top: 34px; }
+.ask .btn { width: 100%; min-height: 60px; }
 
 /* ---------- About ---------- */
 .about { display: grid; align-content: center; min-height: 96svh; padding: 110px 0; }
@@ -287,25 +297,18 @@ html:lang(uk) .mark { font-size: 20px; }
   .claim { margin-top: 12px; font-size: 17px; line-height: 1.36; }
   .acts .btn { min-height: 50px; }
 }
-/* Long Ukrainian words next to each other on a phone */
 @media (max-width: 639px) {
   .device-a { transform: scale(calc(1 - .1 * var(--active))); opacity: calc(1 - .55 * var(--active)); }
   .device-b { transform: scale(calc(.9 + .1 * var(--active))); opacity: calc(.45 + .55 * var(--active)); }
-  html:lang(uk) .acts { grid-template-columns: auto 1fr; gap: 8px; }
-  html:lang(uk) .acts .btn { padding: 0 11px; font-size: 16px; gap: 8px; }
 }
-/* Narrow phones: smaller buttons, on the smallest ones below each other */
-@media (max-width: 379px) {
-  html[lang] .acts { grid-template-columns: auto 1fr; gap: 8px; }
-  html[lang] .acts .btn { padding: 0 10px; font-size: 15px; gap: 7px; }
-}
-@media (max-width: 349px) { html[lang] .acts { grid-template-columns: 1fr; } .mark { font-size: 15px; } }
+@media (max-width: 379px) { .acts .btn { padding: 0 8px; } html:lang(uk) .acts .btn { font-size: 15.5px; } }
+@media (max-width: 349px) { .acts .btn { font-size: 16px; } .mark { font-size: 15px; } }
 
 /* ---------- Wider screens ---------- */
 @media (min-width: 640px) {
   .acts { display: flex; flex-wrap: wrap; }
   .acts .btn { padding: 0 24px; }
-  .contact .btn { width: auto; }
+  .contact .btn, .ask .btn { width: auto; }
   /* Both phones fit side by side: nothing slides. */
   .track { margin: 0 auto; gap: 32px; transform: none; }
 }
@@ -340,7 +343,10 @@ html:lang(uk) .mark { font-size: 20px; }
   .offers p { position: relative; }
   .offers p:not(.cost) { font-size: 19px; }
   .cost strong { font-size: 104px; }
-  .fine { margin-top: 110px; }
+  .care { margin-top: 150px; }
+  .care dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 44px; margin-top: 46px; border-bottom: 0; }
+  .care dl div { padding: 22px 0 0; border-top-width: 2px; }
+  .fine { margin-top: 90px; }
   .plan { padding: 40px 0 150px; }
   .when { --across: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 44px; margin-top: 110px; padding: 0; }
   .when::before, .when::after { left: calc(50% - 50vw); top: 7px; bottom: auto; width: 100vw; height: 2.4px; }
@@ -348,6 +354,7 @@ html:lang(uk) .mark { font-size: 20px; }
   .when div, .when div:last-child { padding: 58px 0 0; }
   .when div::before { left: 0; top: 0; }
   .when dt { font-size: 30px; }
+  .ask { margin-top: 70px; }
   .contact { padding-top: 190px; }
   .ways { margin-top: 90px; }
 }
