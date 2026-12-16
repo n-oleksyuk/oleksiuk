@@ -1,37 +1,20 @@
-// Motion for the personal site: the number plate that shows the time, a header that hides on the way
-// down, the two-phone booking demo and the text that fills while scrolling.
+// Motion for the personal site: a header that hides on the way down, headings wiped clean by a bar of
+// light, the two-phone booking demo and the text that fills while scrolling. The car is in scene.js.
 // The page reads fine without JavaScript. With "reduce motion" things fade instead of moving.
 (() => {
   const root = document.documentElement;
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   root.classList.add("js");
 
-  // ---------- Time: plate digits, phone clocks and the line under the plate ----------
+  // ---------- Clocks in the phones ----------
   const berlin = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
-  const reels = $$("[data-clock-plate] .reel");
-  const showTime = () => {
-    const time = berlin.format(new Date());
-    const digits = time.replace(/\D/g, "");
-    reels.forEach((r, i) => r.style.setProperty("--n", digits[i]));
-    $$("[data-digits]").forEach((el) => { el.textContent = digits; });
-    $$("[data-now]").forEach((el) => { el.textContent = time; });
-  };
-  $$("[data-clock-plate]").forEach((p) => p.style.setProperty("--month", new Date().getMonth() + 1));
-  setTimeout(showTime, reels.length && !calm ? 900 : 0); // the digits roll once the plate light is on
+  const showTime = () => { const time = berlin.format(new Date()); $$("[data-now]").forEach((el) => { el.textContent = time; }); };
+  showTime();
   setInterval(showTime, 5000);
 
-  // The body line of the car always runs behind the plate, whatever the screen size.
-  const plate = document.querySelector("[data-clock-plate]");
-  const placeLine = () => {
-    if (!plate) return;
-    const hero = plate.closest(".lack");
-    const p = plate.getBoundingClientRect();
-    hero.style.setProperty("--line", `${Math.round(p.top - hero.getBoundingClientRect().top + p.height * 0.66)}px`);
-  };
-  placeLine();
-  addEventListener("resize", placeLine);
-  if (document.fonts) document.fonts.ready.then(placeLine);
+  // ---------- Headings: wiped clean once, when they come into view ----------
+  const wiper = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("clean"); wiper.unobserve(e.target); } }), { rootMargin: "0px 0px -18% 0px" });
+  $$("[data-wipe]").forEach((el) => wiper.observe(el));
 
   // ---------- Header, browser bar colour, light on the paint ----------
   const header = document.querySelector("[data-header]");
@@ -52,7 +35,6 @@
       if (theme && paint.length) theme.content = onPaint ? blue : "#ffffff";
     }
     if (Math.abs(y - last) > 5 || y === 0) last = y;
-    if (!calm) paint.forEach((el) => el.style.setProperty("--shine", Math.round(el.getBoundingClientRect().top * -0.45)));
     fillWords();
   };
   // Keyboard users always see the header they are tabbing through.
