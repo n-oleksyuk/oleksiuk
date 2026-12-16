@@ -1,190 +1,148 @@
-// Motion for the personal site: reveals, glass header with local time, rotating headline word,
-// scrambling menu links, pointer glow and parallax, service previews that follow the pointer,
-// a timeline that fills on scroll, count-up numbers and
-// the animated phone mock-up. Motion is kept slow and small on purpose.
-// Everything is optional: the page works and reads fine without JavaScript or with reduced motion.
+// Motion for the personal site: the number plate that shows the time, a header that hides on the way
+// down, the two-phone booking demo and the text that fills while scrolling.
+// The page reads fine without JavaScript. With "reduce motion" things fade instead of moving.
 (() => {
-  const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  document.documentElement.classList.add("js");
-  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("is-loaded")));
+  const root = document.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+  root.classList.add("js");
 
-  // Header island gets more solid once the page is scrolled.
-  const header = document.querySelector(".site-header");
-  const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 12);
-  onScroll();
-  addEventListener("scroll", onScroll, { passive: true });
+  // ---------- Time: plate digits, phone clocks and the line under the plate ----------
+  const berlin = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
+  const reels = $$("[data-clock-plate] .reel");
+  const showTime = () => {
+    const time = berlin.format(new Date());
+    const digits = time.replace(/\D/g, "");
+    reels.forEach((r, i) => r.style.setProperty("--n", digits[i]));
+    $$("[data-digits]").forEach((el) => { el.textContent = digits; });
+    $$("[data-now]").forEach((el) => { el.textContent = time; });
+  };
+  $$("[data-clock-plate]").forEach((p) => p.style.setProperty("--month", new Date().getMonth() + 1));
+  setTimeout(showTime, reels.length && !calm ? 900 : 0); // the digits roll once the plate light is on
+  setInterval(showTime, 5000);
 
-  // Reveal blocks as they enter the viewport.
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  // The body line of the car always runs behind the plate, whatever the screen size.
+  const plate = document.querySelector("[data-clock-plate]");
+  const placeLine = () => {
+    if (!plate) return;
+    const hero = plate.closest(".lack");
+    const p = plate.getBoundingClientRect();
+    hero.style.setProperty("--line", `${Math.round(p.top - hero.getBoundingClientRect().top + p.height * 0.66)}px`);
+  };
+  placeLine();
+  addEventListener("resize", placeLine);
+  if (document.fonts) document.fonts.ready.then(placeLine);
+
+  // ---------- Header, browser bar colour, light on the paint ----------
+  const header = document.querySelector("[data-header]");
+  const paint = $$(".lack");
+  const theme = document.querySelector('meta[name="theme-color"]');
+  const blue = theme ? theme.content : "";
+  let last = Math.max(0, scrollY);
+  const onScroll = () => {
+    const max = root.scrollHeight - innerHeight;
+    const y = Math.min(Math.max(0, scrollY), max); // ignore the rubber band on iPhone
+    if (header) {
+      if (y < 60) header.classList.remove("is-hidden");
+      else if (y > last + 5) header.classList.add("is-hidden");
+      else if (y < last - 5) header.classList.remove("is-hidden");
+      const onPaint = paint.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; });
+      header.classList.toggle("on-lack", onPaint);
+      header.classList.toggle("at-top", onPaint && y < 60);
+      if (theme && paint.length) theme.content = onPaint ? blue : "#ffffff";
+    }
+    if (Math.abs(y - last) > 5 || y === 0) last = y;
+    if (!calm) paint.forEach((el) => el.style.setProperty("--shine", Math.round(el.getBoundingClientRect().top * -0.45)));
+    fillWords();
+  };
+  // Keyboard users always see the header they are tabbing through.
+  if (header) header.addEventListener("focusin", () => header.classList.remove("is-hidden"));
+
+  // ---------- About: words fill while the paragraph passes the screen ----------
+  const words = [];
+  const about = document.querySelector("[data-words]");
+  if (about) {
+    const parts = about.textContent.trim().split(/\s+/);
+    about.textContent = "";
+    parts.forEach((w, i) => {
+      const s = document.createElement("span");
+      s.className = "w";
+      s.textContent = w;
+      about.append(s, i < parts.length - 1 ? " " : "");
+      words.push(s);
     });
-  }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
-  document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+  }
+  function fillWords() {
+    if (!about) return;
+    const r = about.getBoundingClientRect();
+    const p = (innerHeight * 0.86 - r.top) / (r.height + innerHeight * 0.28);
+    words.forEach((w, i) => w.classList.toggle("on", i < p * words.length));
+  }
 
-  // Rotating word in the headline.
-  document.querySelectorAll("[data-rotate]").forEach((rot) => {
-    const words = [...rot.children];
-    if (!motion || words.length < 2) return;
-    let i = 0;
-    setInterval(() => {
-      const cur = words[i];
-      i = (i + 1) % words.length;
-      const next = words[i];
-      cur.classList.replace("is-on", "is-out");
-      next.classList.remove("is-out");
-      next.classList.add("is-on");
-      setTimeout(() => cur.classList.remove("is-out"), 700);
-    }, 2600);
+  let queued = false;
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; onScroll(); }); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  onScroll();
+
+  // ---------- Demo ----------
+  // Steps: 0 customer picks a time, 1 booked, 2 the workshop gets it, 3 waiting for "car is ready", 4 tapped, 5 customer is told.
+  const demo = document.querySelector("[data-demo]");
+  if (!demo) return;
+  const slots = $$("[data-slot]", demo);
+  const autoSlot = demo.querySelector("[data-auto]");
+  const done = demo.querySelector("[data-done]");
+  const again = demo.querySelector("[data-again]");
+  const jobs = $$(".jobs li", demo);
+  const job = demo.querySelector(".job-new");
+  const captions = $$(".steps li", demo);
+  let step = 0;
+  let timer = 0;
+  let touched = false; // after the first tap the visitor is in charge and the loop stops
+  let visible = false;
+
+  // The next three working days, in the language of the page.
+  const weekday = new Intl.DateTimeFormat(root.lang, { weekday: "short" });
+  const day = new Date();
+  $$("[data-day]", demo).forEach((el, i) => {
+    do day.setDate(day.getDate() + 1); while (day.getDay() === 0);
+    const name = weekday.format(day).replace(".", "");
+    const label = name[0].toUpperCase() + name.slice(1);
+    el.innerHTML = `${label} <b>${day.getDate()}</b>`;
+    if (i === 0) $$("[data-picked-day]", demo).forEach((d) => { d.textContent = `${label} ${day.getDate()}`; });
   });
 
-  // Numbers count up once they are visible (e.g. a rating "4,9").
-  const countIO = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      countIO.unobserve(e.target);
-      const el = e.target;
-      const end = parseFloat(el.dataset.count);
-      const dec = (el.dataset.count.split(".")[1] || "").length;
-      const t0 = performance.now();
-      const step = (t) => {
-        const p = Math.min(1, (t - t0) / 1400);
-        el.textContent = (end * (1 - Math.pow(1 - p, 3))).toFixed(dec).replace(".", ",");
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }, { threshold: 0.6 });
-  if (motion) document.querySelectorAll("[data-count]").forEach((el) => countIO.observe(el));
+  const wait = (ms, next) => { clearTimeout(timer); timer = setTimeout(next, ms); };
+  const go = (n) => {
+    step = n;
+    demo.dataset.step = n;
+    captions.forEach((c) => c.classList.toggle("on", c.dataset.on.split(" ").includes(String(n))));
+    autoSlot.classList.toggle("tap", n === 0);
+    done.classList.toggle("tap", n === 3);
+    if (n === 0) slots.forEach((s) => s.classList.remove("picked"));
+    again.hidden = !(touched && n === 5);
+    if (n === 0 && !touched) wait(2600, () => pick(autoSlot));
+    if (n === 1) wait(1900, () => go(2));
+    if (n === 2) wait(3000, () => go(3));
+    if (n === 3) wait(touched ? 9000 : 2200, () => go(4));
+    if (n === 4) wait(1200, () => go(5));
+    if (n === 5 && !touched) wait(5200, () => visible ? go(0) : undefined);
+  };
+  const pick = (slot) => {
+    slots.forEach((s) => s.classList.toggle("picked", s === slot));
+    $$("[data-picked]", demo).forEach((el) => { el.textContent = slot.textContent; });
+    // Keep the workshop's list in order of time.
+    job.parentNode.insertBefore(job, jobs.find((j) => j !== job && j.querySelector("b").textContent > slot.textContent) || null);
+    wait(450, () => go(1));
+  };
+  slots.forEach((s) => s.addEventListener("click", () => { touched = true; clearTimeout(timer); go(0); pick(s); }));
+  done.addEventListener("click", () => { if (step === 2 || step === 3) { touched = true; go(4); } });
+  again.addEventListener("click", () => go(0));
 
-  // Timeline in "Ablauf": the accent line grows while the section scrolls past.
-  const timeline = document.querySelector("[data-timeline]");
-  if (timeline && motion) {
-    const wide = matchMedia("(min-width: 960px)");
-    let queued = false;
-    const update = () => {
-      queued = false;
-      const r = timeline.getBoundingClientRect();
-      const vh = innerHeight;
-      const p = wide.matches ? (vh * 0.85 - r.top) / (vh * 0.5) : (vh * 0.65 - r.top) / r.height;
-      timeline.style.setProperty("--progress", Math.min(1, Math.max(0, p)).toFixed(3));
-    };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-    addEventListener("scroll", queue, { passive: true });
-    addEventListener("resize", queue);
-    update();
-  }
-
-  // Local time in Düsseldorf in the header.
-  const clock = document.querySelector("[data-clock]");
-  if (clock) {
-    const fmt = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
-    const tickClock = () => { clock.textContent = fmt.format(new Date()); };
-    tickClock();
-    setInterval(tickClock, 15000);
-  }
-
-  if (motion && finePointer) {
-    // Menu links: letters shuffle for a moment, then settle (width is fixed so nothing jumps).
-    const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    document.querySelectorAll("[data-scramble]").forEach((el) => {
-      const text = el.textContent;
-      let timer = 0;
-      el.addEventListener("pointerenter", () => {
-        el.style.width = `${el.getBoundingClientRect().width}px`;
-        let frame = 0;
-        clearInterval(timer);
-        timer = setInterval(() => {
-          frame += 1;
-          const fixed = Math.floor(frame / 2);
-          el.textContent = [...text].map((ch, i) => (i < fixed || ch === " " ? ch : glyphs[(Math.random() * glyphs.length) | 0])).join("");
-          if (fixed >= text.length) { clearInterval(timer); el.textContent = text; }
-        }, 28);
-      });
-    });
-
-    // Services list: the preview of a row follows the pointer but never covers the row's own text.
-    // It stays left of the description and hangs under the title (above it when there is no room below),
-    // so it only overlaps the neighbouring rows, which are dimmed.
-    document.querySelectorAll(".svc").forEach((row) => {
-      const prev = row.querySelector(".svc-prev");
-      const title = row.querySelector(".svc-t");
-      const text = row.querySelector(".svc-d");
-      const gap = 22;
-      row.addEventListener("pointermove", (e) => {
-        const r = row.getBoundingClientRect();
-        const t = title.getBoundingClientRect();
-        const w = prev.offsetWidth;
-        const h = prev.offsetHeight;
-        const maxLeft = text.getBoundingClientRect().left - r.left - w - gap;
-        const left = Math.max(0, Math.min(maxLeft, e.clientX - r.left - w - gap));
-        const follow = Math.max(0, e.clientY - t.bottom) * 0.2;
-        const below = t.bottom + gap + follow + h < innerHeight - 12;
-        const top = below ? t.bottom - r.top + gap + follow : t.top - r.top - gap - h;
-        row.style.setProperty("--px", `${Math.round(left)}px`);
-        row.style.setProperty("--py", `${Math.round(top)}px`);
-      });
-    });
-
-    // Buttons lean slightly towards the pointer.
-    document.querySelectorAll(".magnetic").forEach((b) => {
-      b.addEventListener("pointermove", (e) => {
-        const r = b.getBoundingClientRect();
-        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.12}px, ${(e.clientY - r.top - r.height / 2) * 0.18}px)`;
-      });
-      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
-    });
-
-    // A soft glow follows the pointer behind the glass; hero layers drift with it (parallax).
-    const glow = document.querySelector(".cursor-glow");
-    const layers = [...document.querySelectorAll("[data-depth]")];
-    let x = innerWidth / 2;
-    let y = innerHeight / 2;
-    let raf = 0;
-    const render = () => {
-      raf = 0;
-      if (glow) glow.style.translate = `${x}px ${y}px`;
-      const dx = x / innerWidth - 0.5;
-      const dy = y / innerHeight - 0.5;
-      layers.forEach((el) => {
-        const d = parseFloat(el.dataset.depth);
-        el.style.translate = `${(-dx * d * 18).toFixed(1)}px ${(-dy * d * 18).toFixed(1)}px`;
-      });
-    };
-    addEventListener("pointermove", (e) => {
-      x = e.clientX; y = e.clientY;
-      if (glow) glow.classList.add("on");
-      if (!raf) raf = requestAnimationFrame(render);
-    }, { passive: true });
-    document.documentElement.addEventListener("pointerleave", () => glow && glow.classList.remove("on"));
-  }
-
-  // Phone mock-up: a client books a slot, then notifications arrive one by one. Loops.
-  const phone = document.querySelector("[data-phone]");
-  if (phone) {
-    const slot = phone.querySelector("[data-slot]");
-    const toasts = [...phone.querySelectorAll(".toast")];
-    const timeline = [
-      [900, () => slot.classList.add("pick")],
-      [900, () => { slot.classList.remove("pick"); slot.classList.add("booked"); }],
-      // At most two notifications are visible: a new one pushes out the oldest.
-      [700, () => toasts[0].classList.add("show")],
-      [1700, () => toasts[1].classList.add("show")],
-      [1700, () => { toasts[0].classList.remove("show"); toasts[2].classList.add("show"); }],
-      [1700, () => { toasts[1].classList.remove("show"); toasts[3].classList.add("show"); }],
-      [3200, () => { toasts.forEach((t) => t.classList.remove("show")); slot.classList.remove("booked"); }],
-    ];
-    if (!motion) {
-      slot.classList.add("booked");
-      toasts.slice(2).forEach((t) => t.classList.add("show"));
-    } else {
-      let i = 0;
-      const tick = () => {
-        const [delay, action] = timeline[i];
-        setTimeout(() => { action(); i = (i + 1) % timeline.length; tick(); }, delay);
-      };
-      setTimeout(tick, 1200);
-    }
-  }
+  captions[0].classList.add("on");
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !touched && (step === 0 || step === 5)) go(0);
+    if (!visible && step === 0) clearTimeout(timer);
+  }, { threshold: 0.45 }).observe(demo.querySelector(".stage"));
 })();
