@@ -128,10 +128,10 @@
     again.hidden = !(touched && n === 5);
     if (n === 0 && !touched) wait(2600, () => pick(autoSlot));
     if (n === 1) wait(1900, () => go(2));
-    if (n === 2) wait(3000, () => go(3));
-    if (n === 3) wait(touched ? 9000 : 2200, () => go(4));
+    if (n === 2) wait(4600, () => go(3));
+    if (n === 3) wait(touched ? 10000 : 3000, () => go(4));
     if (n === 4) wait(1200, () => go(5));
-    if (n === 5 && !touched) wait(5200, () => {
+    if (n === 5 && !touched) wait(6400, () => {
       if (!visible) return;
       if (kinds.length) setKind(kinds[++round % kinds.length]);
       go(0);

@@ -18,7 +18,7 @@
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="420">
 <link rel="preload" href="fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=9">
+<link rel="stylesheet" href="css/site.css?v=10">
 <style>@view-transition { navigation: auto; }</style>
 </head>
 <body>
@@ -127,6 +127,7 @@
             </div>
           </div></div>
         </figure>
+        <svg class="hop" aria-hidden="true"><path class="hop-go" pathLength="1" d="M150 500 C290 500 250 118 400 118"/><path class="hop-back" pathLength="1" d="M400 340 C250 340 290 118 150 118"/></svg>
       </div></div>
       <button class="again" type="button" data-again hidden>Noch einmal</button>
     </div>
@@ -139,16 +140,19 @@
       <p class="sub">Einführungspreise für die ersten drei Kunden. Danach gelten die durchgestrichenen Preise.</p>
       <ul class="offers">
         <li>
+          <div class="draw" data-draw="pin" aria-hidden="true"></div>
           <h3>Google-Start</h3>
           <p>Wer „Werkstatt in der Nähe“ sucht, sieht zuerst Google Maps. Ich richte Ihr Profil komplett ein: Fotos, Leistungen, Öffnungszeiten, Buttons für Anruf und WhatsApp.</p>
           <p class="cost"><strong>99&nbsp;€</strong> <s>149&nbsp;€</s><span>einmalig</span></p>
         </li>
         <li>
+          <div class="draw" data-draw="week" aria-hidden="true"></div>
           <h3>Website + Termine</h3>
           <p>Ihre Kunden buchen selbst, auch abends und am Wochenende, und werden 24 Stunden vorher erinnert. Mit Ihren Fotos, Impressum, Datenschutz, Hosting, Domain und kleinen Änderungen.</p>
           <p class="cost"><strong>299&nbsp;€</strong> <s>499&nbsp;€</s><span>einmalig, dazu 29&nbsp;€ im Monat</span></p>
         </li>
         <li>
+          <div class="draw" data-draw="chat" aria-hidden="true"></div>
           <h3>Bot „Auto fertig“</h3>
           <p>Status und Fotos vorher/nachher gehen automatisch an Ihre Kunden, auf Deutsch, Ukrainisch, Russisch und Englisch. Per Telegram, WhatsApp auf Anfrage.</p>
           <p class="cost"><strong>ab 300&nbsp;€</strong><span>einmalig, dazu 19&nbsp;€ im Monat</span></p>
@@ -162,7 +166,7 @@
   <section class="plan" id="ablauf">
     <div class="wrap">
       <h2 data-wipe>In etwa einer Woche online</h2>
-      <dl class="when">
+      <dl class="when" data-way>
         <div><dt>Zuerst</dt><dd>Ich komme bei Ihnen vorbei, oder wir telefonieren. 15 Minuten, kostenlos.</dd></div>
         <div><dt>Nach 2 bis 3 Tagen</dt><dd>Sie sehen Ihren Entwurf, gratis und unverbindlich.</dd></div>
         <div><dt>Wenn er Ihnen gefällt</dt><dd>Sie zahlen die Hälfte an, und ich baue alles auf.</dd></div>
@@ -203,7 +207,8 @@
 
 </main>
 
-<script src="js/site.js?v=9"></script>
-<script src="js/scene.js?v=9"></script>
+<script src="js/site.js?v=10"></script>
+<script src="js/line.js?v=10"></script>
+<script src="js/scene.js?v=10"></script>
 </body>
 </html>

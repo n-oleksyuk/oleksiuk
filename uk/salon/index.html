@@ -18,8 +18,8 @@
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="420">
 <link rel="preload" href="../../fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/site.css?v=9">
-<link rel="stylesheet" href="../../css/salon.css?v=9">
+<link rel="stylesheet" href="../../css/site.css?v=10">
+<link rel="stylesheet" href="../../css/salon.css?v=10">
 <style>@view-transition { navigation: auto; }</style>
 </head>
 <body>
@@ -130,6 +130,7 @@
             </div>
           </div></div>
         </figure>
+        <svg class="hop" aria-hidden="true"><path class="hop-go" pathLength="1" d="M150 500 C290 500 250 118 400 118"/><path class="hop-back" pathLength="1" d="M400 340 C250 340 290 118 150 118"/></svg>
       </div></div>
       <button class="again" type="button" data-again hidden>Ще раз</button>
     </div>
@@ -142,11 +143,13 @@
       <p class="sub">Стартові ціни для перших трьох клієнтів. Потім діють закреслені.</p>
       <ul class="offers">
         <li>
+          <div class="draw" data-draw="pin" aria-hidden="true"></div>
           <h3>Google-старт</h3>
           <p>Хто шукає «нарощування вій поруч», спершу бачить Google Карти. Я налаштую ваш профіль повністю: фото, послуги, години роботи, кнопки дзвінка й WhatsApp.</p>
           <p class="cost"><strong>99&nbsp;€</strong> <s>149&nbsp;€</s><span>разово</span></p>
         </li>
         <li>
+          <div class="draw" data-draw="week" aria-hidden="true"></div>
           <h3>Сайт + запис</h3>
           <p>Клієнтки записуються самі, навіть увечері й у вихідні, і отримують нагадування за добу. З вашими фото, Impressum, Datenschutz, хостингом, доменом і дрібними змінами.</p>
           <p class="cost"><strong>299&nbsp;€</strong> <s>499&nbsp;€</s><span>разово, плюс 29&nbsp;€ на місяць</span></p>
@@ -171,7 +174,7 @@
   <section class="plan" id="etapy">
     <div class="wrap">
       <h2 data-wipe>Онлайн приблизно за тиждень</h2>
-      <dl class="when">
+      <dl class="when" data-way>
         <div><dt>Спочатку</dt><dd>Приїжджаю до вас або телефонуємо. 15 хвилин, безкоштовно.</dd></div>
         <div><dt>За 2–3 дні</dt><dd>Показую ваш макет. Безкоштовно й ні до чого не зобов’язує.</dd></div>
         <div><dt>Якщо подобається</dt><dd>Ви платите половину, і я все роблю.</dd></div>
@@ -212,7 +215,8 @@
 
 </main>
 
-<script src="../../js/site.js?v=9"></script>
-<script src="../../js/scene-salon.js?v=9"></script>
+<script src="../../js/site.js?v=10"></script>
+<script src="../../js/line.js?v=10"></script>
+<script src="../../js/scene-salon.js?v=10"></script>
 </body>
 </html>

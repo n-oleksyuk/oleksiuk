@@ -9,7 +9,8 @@
   --ink: #340a1c;
   --ink-2: #744455;
   --rule: #f0dce2;
-  --tint: #fbeff2;
+  --tint: #fbe9ee;
+  --spark: #e0527f;
 }
 html { background: var(--rose); }
 h1, h2, h3 { font-weight: 500; }
@@ -38,7 +39,7 @@ h1, h2, h3 { font-weight: 500; }
 .slots button:disabled { color: #a07785; }
 .tap::after { border-radius: 999px; }
 .banner { background: #fdeef2; box-shadow: 0 10px 26px -10px rgba(58, 10, 31, .45); }
-.js .about .w:not(.on) { color: #b27d8e; }
+.js .about .w:not(.on), .js .when div:not(.on) dt { color: #b27d8e; }
 
 /* The steps that are not playing right now; lighter than the active one, still 4.5:1 on white. */
 @media (min-width: 960px) { .steps li:not(.on) { color: #8a5c6c; } }
@@ -49,6 +50,8 @@ h1, h2, h3 { font-weight: 500; }
 .kinds { display: flex; justify-content: space-between; margin-top: 10px; }
 .kinds button { min-height: 44px; padding: 0; border: 0; background: linear-gradient(currentColor, currentColor) 0 calc(50% + 13px) / 0 1.5px no-repeat; color: var(--ink-2); font-size: 15.5px; cursor: pointer; }
 .kinds button[aria-pressed="true"] { color: var(--ink); font-weight: 600; background-size: 100% 1.5px; }
+.demo-salon[data-step="3"] .hop-back, .demo-salon[data-step="5"] .hop-go { animation: hop var(--move) var(--calm); }
+.demo-salon[data-step="5"] .hop-back { animation: none; }
 .demo-salon .days { margin-top: 10px; }
 .demo-salon .sheet { border-radius: 28px 28px 0 0; }
 .demo-salon .sheet-remind { display: grid; gap: 14px; }
@@ -57,13 +60,13 @@ h1, h2, h3 { font-weight: 500; }
 .sheet-remind .tap::after { border-color: #f3b3c4; }
 .sheet-remind .icon { width: 18px; height: 18px; margin: 0; }
 .demo-salon:is([data-step="4"], [data-step="5"]) .sheet-remind button { background: #fff; color: var(--lack); }
-.jobs li > .job-sure { display: flex; align-items: center; gap: 6px; grid-column: 1 / -1; color: var(--blue); font-weight: 600; opacity: 0; transition: opacity .5s .7s; }
+.jobs li > .job-sure { display: flex; align-items: center; gap: 6px; grid-column: 1 / -1; color: var(--blue); font-weight: 600; opacity: 0; transition: opacity .5s 1.5s; }
 .job-sure .icon { width: 17px; height: 17px; }
 .demo-salon[data-step="5"] .job-sure { opacity: 1; }
 
 /* ---------- You already have a website? ---------- */
-.check { padding: 0 0 96px; }
-.check .wrap { display: grid; gap: 24px; justify-items: start; }
+.check { padding: 40px 0 150px; }
+.check .wrap { display: grid; gap: 44px; justify-items: start; }
 .check .btn { background: var(--lack); color: #fff; }
 .check .btn:hover { background: var(--blue); }
 
@@ -72,5 +75,5 @@ h1, h2, h3 { font-weight: 500; }
 /* Long Ukrainian words in four narrow columns */
 @media (max-width: 639px) { html:lang(uk) .run { font-size: 13px; letter-spacing: -.01em; } }
 @media (min-width: 760px) { .check .wrap { grid-template-columns: 1fr auto; align-items: end; } }
-@media (min-width: 960px) { .check { padding-bottom: 140px; } }
+@media (min-width: 960px) { .check { padding-bottom: 200px; } }
 @media (prefers-reduced-motion: reduce) { .demo-salon:is([data-step="1"], [data-step="2"]) .sheet-remind { transform: none; } }
