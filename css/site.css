@@ -40,6 +40,7 @@ h2 { font-size: clamp(40px, 5.4vw, 68px); }
 .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 ::selection { background: var(--blue); color: #fff; }
 :focus-visible { outline: 3px solid #5b82ff; outline-offset: 3px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; padding: 10px 14px; background: #fff; color: var(--ink); border-radius: 8px; }
 .skip-link:focus { left: 8px; }
 
@@ -176,8 +177,8 @@ h2 { font-size: clamp(40px, 5.4vw, 68px); }
 /* ---------- About ---------- */
 .about { padding: 16px 0 120px; }
 .about p { font-weight: 600; font-size: clamp(30px, 4.5vw, 58px); line-height: 1.14; letter-spacing: -.028em; text-wrap: pretty; }
-.about .w { transition: opacity .5s; }
-.js .about .w:not(.on) { opacity: .16; }
+.about .w { transition: color .5s; }
+.js .about .w:not(.on) { color: #858fab; } /* 3.2:1 on white, enough for text this large */
 
 /* ---------- Contact ---------- */
 .contact { --line: 74%; padding: 100px 0 max(28px, env(safe-area-inset-bottom)); }
@@ -249,8 +250,8 @@ h2 { font-size: clamp(40px, 5.4vw, 68px); }
   .stage { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
   .demo-text { align-self: end; }
   .steps { display: block; margin-top: 40px; font-size: 21px; }
-  .steps li { padding: 14px 0; border-top: 1px solid var(--rule); opacity: .38; }
-  .steps li.on { border-color: var(--ink); transition-delay: 0s; }
+  .steps li { padding: 14px 0; border-top: 1px solid var(--rule); opacity: 1; color: #667089; transition: color .35s; }
+  .steps li.on { border-color: var(--ink); color: var(--ink); transition-delay: 0s; }
   .again { justify-self: start; align-self: start; margin: 14px 0 0; padding: 0; }
 }
 
