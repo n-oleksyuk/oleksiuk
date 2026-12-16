@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Микола Олексюк – сайти й онлайн-запис для автосервісів в Ессені та Дюссельдорфі</title>
+<meta name="description" content="Сайти з онлайн-записом, профіль у Google і Telegram-бот для автосервісів, шиномонтажів і детейлінгів в Ессені та Дюссельдорфі. Особисто, на місці, за чесну ціну.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="de" href="../">
+<link rel="alternate" hreflang="uk" href="./">
+<link rel="preload" href="../fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<!-- Icons: paths based on Lucide (ISC license) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol>
+</svg>
+
+<div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="orb orb-4"></div></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<a class="skip-link" href="#main">Перейти до змісту</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Микола Олексюк – на початок">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5h3.2L12 11.6 16.8 5H20v14h-3.4v-8.3L12 16.9l-4.6-6.2V19z" fill="#111309"/></svg></span>
+      <span class="brand-name"><b>Mykola Oleksiuk</b><small>Сайти · Запис · Google</small></span>
+    </a>
+    <nav class="nav" aria-label="Головне меню">
+      <a data-scramble href="#posluhy">Послуги</a>
+      <a data-scramble href="#tsiny">Ціни</a>
+      <a data-scramble href="#etapy">Етапи</a>
+      <a data-scramble href="#kontakt">Контакт</a>
+    </nav>
+    <div class="header-actions">
+      <span class="clock" aria-hidden="true"><span class="dot"></span>Дюссельдорф <b data-clock>--:--</b></span>
+      <div class="lang" aria-label="Мова">
+        <a href="../" lang="de">DE</a>
+        <a href="./" aria-current="page" lang="uk">UA</a>
+      </div>
+      <a class="btn btn-primary btn-sm header-cta magnetic" href="https://wa.me/4915115593591?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%BE!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82." target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow hero-fade"><span class="dot"></span>Для автосервісів в Ессені й Дюссельдорфі</span>
+        <h1>
+          <span class="line"><span style="--d:.1s">Більше <span class="rot" data-rotate><span class="is-on">клієнтів.</span><span aria-hidden="true">записів.</span><span aria-hidden="true">відгуків.</span></span></span></span>
+          <span class="line"><span class="dim" style="--d:.25s">Менше дзвінків.</span></span>
+        </h1>
+        <p class="lead hero-fade" style="--d:.45s">Роблю сайти з онлайн-записом, налаштовую профіль у Google і з'єдную все з WhatsApp чи Telegram. Особисто, на місці, за чесну ціну.</p>
+        <div class="hero-cta hero-fade" style="--d:.6s">
+          <a class="btn btn-primary magnetic" href="https://wa.me/4915115593591?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%BE!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82." target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>Написати у WhatsApp</a>
+          <a class="btn btn-ghost magnetic" href="#tsiny">Дивитися ціни<svg class="icon arr"><use href="#i-arrow"/></svg></a>
+        </div>
+        <ul class="checks hero-fade" style="--d:.75s">
+          <li><svg class="icon"><use href="#i-check"/></svg>Зустріч на місці – безкоштовно</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Макет безкоштовно</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Онлайн приблизно за тиждень</li>
+        </ul>
+      </div>
+
+      <div class="phone-stage hero-fade" style="--d:.5s" aria-hidden="true">
+        <div class="phone-halo"></div>
+        <div class="phone" data-phone data-depth=".35">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+            <div class="toasts">
+              <div class="toast"><span class="toast-ico"><svg class="icon"><use href="#i-calendar"/></svg></span><div><b>Новий запис</b><span>Заміна коліс · Сб 09:30 · VW Golf</span></div></div>
+              <div class="toast"><span class="toast-ico cyan"><svg class="icon"><use href="#i-bell"/></svg></span><div><b>Нагадування заплановано</b><span>Клієнту — за 24 години</span></div></div>
+              <div class="toast"><span class="toast-ico violet"><svg class="icon"><use href="#i-done"/></svg></span><div><b>Авто готове</b><span>Клієнта повідомлено у WhatsApp</span></div></div>
+              <div class="toast"><span class="toast-ico gold"><svg class="icon"><use href="#i-star"/></svg></span><div><b>Новий відгук ★★★★★</b><span>«Швидко й привітно!»</span></div></div>
+            </div>
+            <div class="app-head"><small>Ваш автосервіс</small><b>Записи · субота</b></div>
+            <div class="slots">
+              <span class="slot taken">08:00</span><span class="slot">08:30</span><span class="slot taken">09:00</span>
+              <span class="slot" data-slot>09:30</span><span class="slot taken">10:00</span><span class="slot">10:30</span>
+              <span class="slot">11:00</span><span class="slot taken">11:30</span><span class="slot">12:00</span>
+            </div>
+            <div class="jobs">
+              <div class="job"><div class="job-top"><b>Заміна коліс</b><span class="tag">В роботі</span></div><small>BMW 3er · з 08:00</small><div class="bar-track"><div class="bar-fill"></div></div></div>
+              <div class="job"><div class="job-top"><b>Техогляд</b><span class="tag done">Готово ✓</span></div><small>Audi A4 · клієнта повідомлено</small></div>
+            </div>
+            <div class="tabbar"><span class="on"><svg class="icon"><use href="#i-calendar"/></svg>Записи</span><span><svg class="icon"><use href="#i-car"/></svg>Авто</span><span><svg class="icon"><use href="#i-pin"/></svg>Google</span><span><svg class="icon"><use href="#i-bot"/></svg>Бот</span></div>
+          </div>
+        </div>
+        <div class="notes"><div class="note n-1"><span class="label">01</span>Клієнт записується сам</div><div class="note n-2"><span class="label">02</span>Нагадування за 24 год</div><div class="note n-3"><span class="label">03</span>«Авто готове» у WhatsApp</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true"><div class="track">
+      <span>Автосервіс<i></i></span><span>Шиномонтаж<i></i></span><span>Детейлінг<i></i></span><span>Онлайн-запис<i></i></span><span>Google-профіль<i></i></span><span>Telegram-бот<i></i></span><span>Авто готове<i></i></span><span>Нагадування<i></i></span><span>Автосервіс<i></i></span><span>Шиномонтаж<i></i></span><span>Детейлінг<i></i></span><span>Онлайн-запис<i></i></span><span>Google-профіль<i></i></span><span>Telegram-бот<i></i></span><span>Авто готове<i></i></span><span>Нагадування<i></i></span>
+      <span>Автосервіс<i></i></span><span>Шиномонтаж<i></i></span><span>Детейлінг<i></i></span><span>Онлайн-запис<i></i></span><span>Google-профіль<i></i></span><span>Telegram-бот<i></i></span><span>Авто готове<i></i></span><span>Нагадування<i></i></span><span>Автосервіс<i></i></span><span>Шиномонтаж<i></i></span><span>Детейлінг<i></i></span><span>Онлайн-запис<i></i></span><span>Google-профіль<i></i></span><span>Telegram-бот<i></i></span><span>Авто готове<i></i></span><span>Нагадування<i></i></span>
+  </div></div>
+
+  <!-- SERVICES: an index list, previews follow the pointer -->
+  <section class="section" id="posluhy">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="kicker"><b>01</b>Послуги</span>
+        <h2 class="h2">Три речі.<br><span class="dim">Зроблені як слід.</span></h2>
+        <p class="sub">Без агенції й довгих контрактів. Лише те, що реально знімає роботу з автосервісу щодня.</p>
+      </div>
+      <ol class="svc-list" data-svc>
+        <li class="svc" data-reveal style="--d:0.00s">
+          <span class="svc-n label">1/3</span>
+          <h3 class="svc-t">Сайт + запис</h3>
+          <div class="svc-d"><p class="svc-claim label">Запис без телефону</p><p>Клієнти самі обирають послугу й час — навіть увечері й у вихідні. Кожен запис одразу у вас на телефоні. Нагадування за добу — менше клієнтів, які не приходять.</p></div>
+          <div class="svc-prev" aria-hidden="true">
+            <div class="mini">
+              <div class="mserv"><span class="on">Заміна коліс</span><span>Заміна масла</span><span>Техогляд</span></div>
+              <div class="days"><span>Чт<b>17</b></span><span class="on">Пт<b>18</b></span><span>Сб<b>19</b></span><span>Пн<b>21</b></span></div>
+              <div class="mslots"><span>08:30</span><span class="x">09:00</span><span class="hit">09:30</span><span>10:30</span><span class="x">11:00</span><span>12:00</span></div>
+              <div class="mconfirm"><svg class="icon"><use href="#i-done"/></svg>Запис підтверджено · Пт 09:30</div>
+            </div>
+          </div>
+        </li>
+        <li class="svc" data-reveal style="--d:0.08s">
+          <span class="svc-n label">2/3</span>
+          <h3 class="svc-t">Google-профіль</h3>
+          <div class="svc-d"><p class="svc-claim label">Вас знаходять</p><p>Хто шукає «автосервіс поруч», спершу бачить Google Карти. Я налаштую профіль: фото, години роботи, послуги, кнопки дзвінка й WhatsApp.</p></div>
+          <div class="svc-prev" aria-hidden="true">
+            <div class="g-card">
+              <b>Ваш автосервіс</b>
+              <div class="g-rate"><strong data-count="4.9">4,9</strong><span class="g-stars">★★★★★</span></div>
+              <span class="g-open">Відчинено · до 18:00</span>
+              <div class="g-btns"><span>Дзвінок</span><span>Маршрут</span><span>WhatsApp</span></div>
+            </div>
+          </div>
+        </li>
+        <li class="svc" data-reveal style="--d:0.16s">
+          <span class="svc-n label">3/3</span>
+          <h3 class="svc-t">Бот «Авто готове»</h3>
+          <div class="svc-d"><p class="svc-claim label">Менше «Моє авто вже готове?»</p><p>Статус і фото до/після автоматично йдуть клієнту — у Telegram, за бажанням у WhatsApp. Чотирма мовами.</p></div>
+          <div class="svc-prev" aria-hidden="true">
+            <div class="chat">
+              <span class="msg me">Моє авто вже готове?</span>
+              <span class="msg bot">Так! Ваш Golf готовий ✓ Забрати можна до 18:00.</span>
+              <span class="msg bot pics"><i><svg class="icon"><use href="#i-car"/></svg></i><i><svg class="icon"><use href="#i-car"/></svg></i><i><svg class="icon"><use href="#i-car"/></svg></i></span>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <div class="facts" data-reveal><div><b>24/7</b><span>клієнти записуються самі — навіть уночі</span></div><div><b>4</b><span>мови: Deutsch, Українська, Русский, English</span></div><div><b class="accent">0&nbsp;€</b><span>за зустріч і макет</span></div><div><b>~7</b><span>днів — і все працює</span></div></div>
+    </div>
+  </section>
+
+  <!-- PRICES: a price list with dotted leaders -->
+  <section class="section" id="tsiny">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="kicker"><b>02</b>Ціни</span>
+        <h2 class="h2">Чесно. Зрозуміло.<br><span class="dim">Без дрібного шрифту.</span></h2>
+        <p class="sub">Стартові ціни для перших 3 клієнтів — потім діють закреслені ціни.</p>
+      </div>
+      <div class="menu">
+        <article class="pr" data-reveal style="--d:0.00s">
+          <div class="pr-row"><h3>Google-старт</h3><span class="leader" aria-hidden="true"></span><strong>99&nbsp;€</strong></div>
+          <p class="pr-meta">разово<s>149&nbsp;€</s></p>
+          <p class="pr-inc">Профіль у Google під ключ · Фото, послуги, години роботи · Кнопки дзвінка й WhatsApp · Поради, як отримати більше відгуків</p>
+          <a class="more" href="#kontakt">Замовити<svg class="icon arr"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="pr featured" data-reveal style="--d:0.08s">
+          <div class="pr-row"><h3>Сайт + запис</h3><span class="leader" aria-hidden="true"></span><strong>299&nbsp;€</strong></div>
+          <p class="pr-meta"><span class="badge">Популярне</span>разово + 29&nbsp;€/міс підтримка<s>499&nbsp;€</s></p>
+          <p class="pr-inc">Сайт під телефон, з вашими фото · Онлайн-запис + нагадування · Impressum і Datenschutz · Хостинг, домен, дрібні зміни</p>
+          <a class="more" href="#kontakt">Замовити<svg class="icon arr"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="pr" data-reveal style="--d:0.16s">
+          <div class="pr-row"><h3>Бот «Авто готове»</h3><span class="leader" aria-hidden="true"></span><strong>від 300&nbsp;€</strong></div>
+          <p class="pr-meta">разово + 19&nbsp;€/міс</p>
+          <p class="pr-inc">Статус і фото до/після · Записи й нагадування · Німецька, українська, російська, англійська · Telegram, WhatsApp — на запит</p>
+          <a class="more" href="#kontakt">Замовити<svg class="icon arr"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+      <p class="fine" data-reveal>Усі ціни кінцеві. Згідно з § 19 UStG податок на додану вартість не нараховується.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS: a timeline that fills while you scroll -->
+  <section class="section" id="etapy">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="kicker"><b>03</b>Етапи</span>
+        <h2 class="h2">Чотири кроки —<br><span class="dim">і ви онлайн.</span></h2>
+      </div>
+      <ol class="timeline" data-timeline>
+        <li data-reveal style="--d:0.0s"><span class="label">01</span><h3>Знайомство</h3><p>Приходжу до вас. 15 хвилин, безкоштовно.</p></li>
+        <li data-reveal style="--d:0.1s"><span class="label">02</span><h3>Макет</h3><p>За 2–3 дні показую макет для вашого бізнесу — безкоштовно й ні до чого не зобов'язує.</p></li>
+        <li data-reveal style="--d:0.2s"><span class="label">03</span><h3>Старт</h3><p>Якщо подобається: 50 % передоплата, я все налаштовую.</p></li>
+        <li data-reveal style="--d:0.3s"><span class="label">04</span><h3>Онлайн</h3><p>Приблизно за тиждень усе працює. Решту ви платите при здачі.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="pro-mene">
+    <div class="wrap">
+      <div class="section-head" data-reveal><span class="kicker"><b>04</b>Про мене</span></div>
+      <div class="about">
+        <p class="about-big" data-reveal>Я приходжу<br><span class="accent">особисто.</span></p>
+        <div class="about-text" data-reveal style="--d:.15s">
+          <p class="sub">Мене звати Микола, я з України, живу в Дюссельдорфі. Сам працював у детейлінгу — хімчистка й полірування — і знаю, як це в майстерні: телефон дзвонить, а руки зайняті.</p>
+          <p class="sub">Саме для цього я роблю прості рішення, які знімають з вас зайву роботу. Без складних слів і з фіксованою ціною.</p>
+          <p class="sign"><span class="avatar" aria-hidden="true">M</span>Микола Олексюк · Дюссельдорф</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT: big lines instead of buttons -->
+  <section class="section" id="kontakt">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="kicker"><b>05</b>Контакт</span>
+        <h2 class="h2">15 хвилин розмови.<br><span class="dim">Безкоштовно.</span></h2>
+        <p class="sub">Напишіть у WhatsApp або зателефонуйте. Найшвидше відповідаю зранку й увечері.</p>
+      </div>
+      <div class="clines" data-reveal>
+        <a class="cline" href="https://wa.me/4915115593591?text=%D0%94%D0%BE%D0%B1%D1%80%D0%B8%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%2C%20%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%BE!%20%D0%A6%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82." target="_blank" rel="noopener"><span class="label">WhatsApp</span><b>Написати повідомлення</b><svg class="icon arr"><use href="#i-arrow"/></svg></a>
+        <a class="cline" href="tel:+4915115593591"><span class="label">Телефон</span><b>+49 151 15593591</b><svg class="icon arr"><use href="#i-arrow"/></svg></a>
+        <a class="cline" href="mailto:m.oleksiuk@icloud.com"><span class="label">E-mail</span><b>m.oleksiuk@icloud.com</b><svg class="icon arr"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Mykola Oleksiuk · Düsseldorf</span>
+    <nav class="footer-links" aria-label="Правова інформація">
+      <a href="../impressum.html" lang="de">Impressum</a>
+      <a href="../datenschutz.html" lang="de">Datenschutz</a>
+      <a href="../">Deutsch</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
