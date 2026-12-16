@@ -1,10 +1,23 @@
 // Motion for the personal site: a header that hides on the way down, headings wiped clean by a bar of
-// light, the two-phone booking demo and the text that fills while scrolling. The car is in scene.js.
+// light, the two-phone booking demo and the text that fills while scrolling. The car is in scene.js,
+// the eye of the salon page in scene-salon.js.
 // The page reads fine without JavaScript. With "reduce motion" things fade instead of moving.
 (() => {
   const root = document.documentElement;
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   root.classList.add("js");
+
+  // ---------- Switch between workshops and salons: the knob slides first, then the page changes ----------
+  const flip = document.querySelector("[data-flip]");
+  if (flip && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    flip.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // let people open it in a new tab
+      e.preventDefault();
+      flip.classList.add("is-moving");
+      setTimeout(() => { location.href = flip.href; }, 260);
+    });
+    addEventListener("pageshow", () => flip.classList.remove("is-moving")); // after the back button
+  }
 
   // ---------- Clocks in the phones ----------
   const berlin = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
@@ -29,10 +42,12 @@
       if (y < 60) header.classList.remove("is-hidden");
       else if (y > last + 5) header.classList.add("is-hidden");
       else if (y < last - 5) header.classList.remove("is-hidden");
-      const onPaint = paint.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; });
+      const under = paint.find((el) => { const r = el.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; });
+      const onPaint = Boolean(under);
+      header.classList.toggle("on-light", onPaint && under.hasAttribute("data-light")); // the rose wall of the salon page
       header.classList.toggle("on-lack", onPaint);
       header.classList.toggle("at-top", onPaint && y < 60);
-      if (theme && paint.length) theme.content = onPaint ? blue : "#ffffff";
+      if (theme && paint.length) theme.content = onPaint ? under.dataset.bar || blue : "#ffffff";
     }
     if (Math.abs(y - last) > 5 || y === 0) last = y;
     fillWords();
@@ -68,7 +83,9 @@
   onScroll();
 
   // ---------- Demo ----------
-  // Steps: 0 customer picks a time, 1 booked, 2 the workshop gets it, 3 waiting for "car is ready", 4 tapped, 5 customer is told.
+  // Steps on both pages: 0 customer picks a time, 1 booked, 2 it shows up on the owner's phone.
+  // Workshop: 3 waiting for "car is ready" (the owner taps), 4 tapped, 5 the customer is told.
+  // Salon: 3 reminder the day before (the customer taps "I will be there"), 4 tapped, 5 the owner sees it.
   const demo = document.querySelector("[data-demo]");
   if (!demo) return;
   const slots = $$("[data-slot]", demo);
@@ -78,6 +95,12 @@
   const jobs = $$(".jobs li", demo);
   const job = demo.querySelector(".job-new");
   const captions = $$(".steps li", demo);
+  const kinds = $$("[data-kind]", demo); // salon only: brows, nails, lashes
+  const setKind = (kind) => {
+    kinds.forEach((b) => b.setAttribute("aria-pressed", b === kind));
+    $$("[data-picked-kind]", demo).forEach((el) => { el.textContent = kind.textContent; });
+  };
+  let round = 0;
   let step = 0;
   let timer = 0;
   let touched = false; // after the first tap the visitor is in charge and the loop stops
@@ -108,7 +131,11 @@
     if (n === 2) wait(3000, () => go(3));
     if (n === 3) wait(touched ? 9000 : 2200, () => go(4));
     if (n === 4) wait(1200, () => go(5));
-    if (n === 5 && !touched) wait(5200, () => visible ? go(0) : undefined);
+    if (n === 5 && !touched) wait(5200, () => {
+      if (!visible) return;
+      if (kinds.length) setKind(kinds[++round % kinds.length]);
+      go(0);
+    });
   };
   const pick = (slot) => {
     slots.forEach((s) => s.classList.toggle("picked", s === slot));
@@ -118,6 +145,7 @@
     wait(450, () => go(1));
   };
   slots.forEach((s) => s.addEventListener("click", () => { touched = true; clearTimeout(timer); go(0); pick(s); }));
+  kinds.forEach((k) => k.addEventListener("click", () => { touched = true; clearTimeout(timer); setKind(k); go(0); }));
   done.addEventListener("click", () => { if (step === 2 || step === 3) { touched = true; go(4); } });
   again.addEventListener("click", () => go(0));
 

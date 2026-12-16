@@ -2,7 +2,8 @@ BEGIN:VCARD
 VERSION:3.0
 N:Oleksiuk;Mykola;;;
 FN:Mykola Oleksiuk
-TITLE:Websites und Online-Termine für Werkstätten
+ORG:detwog
+TITLE:Websites und Online-Termine
 TEL;TYPE=CELL:+4915115593591
 EMAIL;TYPE=INTERNET:m.oleksiuk@icloud.com
 URL:https://n-oleksyuk.github.io/oleksiuk/

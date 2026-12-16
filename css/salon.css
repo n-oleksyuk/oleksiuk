@@ -1,0 +1,76 @@
+/* Salon version of the site, loaded after site.css.
+   Three colours: rose, white and dark cherry. Softer shapes and lighter headings than the workshop page. */
+:root {
+  --rose: #f7d9e0;        /* the wall of the first screen, also the browser bar */
+  --rose-2: #f1c2ce;      /* the same wall, close to the floor */
+  --lack: #3a0a1f;        /* dark cherry */
+  --blue: #8c1d43;        /* action colour on white: ripe cherry */
+  --on-lack-2: #f0c9d4;
+  --ink: #340a1c;
+  --ink-2: #744455;
+  --rule: #f0dce2;
+  --tint: #fbeff2;
+}
+html { background: var(--rose); }
+h1, h2, h3, .slogan { font-weight: 500; }
+:focus-visible { outline-color: #c2476f; }
+
+/* ---------- First screen: rose wall, white floor ---------- */
+.hero.lack { color: var(--ink); background: linear-gradient(to bottom, var(--rose) 0, var(--rose-2) var(--line, 62%), #fff var(--line, 62%)); }
+.hero .claim { color: var(--ink-2); }
+.hero .run li::before { background: rgba(58, 10, 31, .16); }
+.hero .run li::after { background: var(--ink); }
+.js .hero .run li { color: var(--ink-2); }
+.js .hero .run li.on { color: var(--ink); }
+.site-header.on-lack.on-light { --bar: var(--rose); color: var(--ink); }
+
+/* ---------- Contact: dark cherry ---------- */
+.contact.lack { background: linear-gradient(to bottom, var(--lack), #4d1029 65%, #2e0717); }
+
+/* ---------- Softer shapes ---------- */
+.btn { border-radius: 999px; }
+.hero .btn-solid { background: var(--lack); color: #fff; }
+.hero .btn-solid:hover { background: var(--blue); }
+.hero .btn-line { border-color: rgba(58, 10, 31, .4); color: var(--ink); }
+.hero .btn-line:hover { border-color: var(--ink); background: rgba(58, 10, 31, .05); }
+.phone { background: #1d0710; box-shadow: 0 0 0 1.5px #6d3549, 0 34px 60px -30px rgba(90, 16, 48, .5); }
+.slots button { border-radius: 999px; }
+.slots button:disabled { color: #a07785; }
+.tap::after { border-radius: 999px; }
+.banner { background: #fdeef2; box-shadow: 0 10px 26px -10px rgba(58, 10, 31, .45); }
+.js .about .w:not(.on) { color: #b27d8e; }
+
+/* The steps that are not playing right now; lighter than the active one, still 4.5:1 on white. */
+@media (min-width: 960px) { .steps li:not(.on) { color: #8a5c6c; } }
+
+/* ---------- Demo: pick a treatment, get a reminder the day before, confirm it ---------- */
+.demo-salon:is([data-step="3"], [data-step="4"]) { --active: 0; }
+.demo-salon[data-step="5"] { --active: 1; }
+.kinds { display: flex; justify-content: space-between; margin-top: 10px; }
+.kinds button { min-height: 44px; padding: 0; border: 0; background: linear-gradient(currentColor, currentColor) 0 calc(50% + 13px) / 0 1.5px no-repeat; color: var(--ink-2); font-size: 15.5px; cursor: pointer; }
+.kinds button[aria-pressed="true"] { color: var(--ink); font-weight: 600; background-size: 100% 1.5px; }
+.demo-salon .days { margin-top: 10px; }
+.demo-salon .sheet { border-radius: 28px 28px 0 0; }
+.demo-salon .sheet-remind { display: grid; gap: 14px; }
+.demo-salon:is([data-step="1"], [data-step="2"]) .sheet-remind { opacity: 0; transform: translateY(100%); }
+.sheet-remind button { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border: 1.5px solid #fff; border-radius: 999px; background: none; color: #fff; font-weight: 600; font-size: 16px; cursor: pointer; transition: background-color .3s, color .3s; }
+.sheet-remind .tap::after { border-color: #f3b3c4; }
+.sheet-remind .icon { width: 18px; height: 18px; margin: 0; }
+.demo-salon:is([data-step="4"], [data-step="5"]) .sheet-remind button { background: #fff; color: var(--lack); }
+.jobs li > .job-sure { display: flex; align-items: center; gap: 6px; grid-column: 1 / -1; color: var(--blue); font-weight: 600; opacity: 0; transition: opacity .5s .7s; }
+.job-sure .icon { width: 17px; height: 17px; }
+.demo-salon[data-step="5"] .job-sure { opacity: 1; }
+
+/* ---------- You already have a website? ---------- */
+.check { padding: 0 0 96px; }
+.check .wrap { display: grid; gap: 24px; justify-items: start; }
+.check .btn { background: var(--lack); color: #fff; }
+.check .btn:hover { background: var(--blue); }
+
+@keyframes wipe-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+
+/* Long Ukrainian words in four narrow columns */
+@media (max-width: 639px) { html:lang(uk) .run { font-size: 13px; letter-spacing: -.01em; } }
+@media (min-width: 760px) { .check .wrap { grid-template-columns: 1fr auto; align-items: end; } }
+@media (min-width: 960px) { .check { padding-bottom: 140px; } }
+@media (prefers-reduced-motion: reduce) { .demo-salon:is([data-step="1"], [data-step="2"]) .sheet-remind { transform: none; } }

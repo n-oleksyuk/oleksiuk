@@ -1,5 +1,6 @@
 /* Mykola Oleksiuk: personal site.
-   Idea: a dark studio. A dusty car drives in, a bar of light cleans it, the status line switches by itself.
+   Idea: a dark studio where a bar of light does the work: it cleans a car, and the status line switches by
+   itself. The salon version (salon.css) has its own colours. A small switch in the header links the two.
    The same bar of light wipes the headings. Three colours only: night blue, white, ink.
    Fonts are self-hosted (no requests to Google). */
 @font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
@@ -64,16 +65,31 @@ h2 { font-size: clamp(40px, 5.4vw, 68px); }
 .site-header:not(.on-lack, .is-hidden) { box-shadow: 0 1px 0 var(--rule); }
 /* Covers the strip behind the iPhone status bar, so the page never shows above the header. */
 .site-header::before { content: ""; position: absolute; inset: auto 0 100%; height: 140px; background: inherit; }
-.mark { font-weight: 600; font-size: 27px; letter-spacing: -.05em; line-height: 44px; min-width: 44px; }
+.mark { font-family: "Barlow", sans-serif; font-weight: 600; font-size: 27px; letter-spacing: -.05em; line-height: 44px; min-width: 44px; }
 .site-header.on-lack { --bar: var(--lack); color: var(--on-lack); }
 /* At the very top the header is part of the card. */
 .site-header.at-top { background-color: transparent; }
+/* The big name is right below, so the small one only shows after scrolling. */
+.mark { transition: opacity .3s, visibility .3s; }
+.site-header.at-top .mark { opacity: 0; visibility: hidden; }
 .site-header.is-hidden { transform: translateY(calc(-100% - 140px)); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; }
 .nav { display: none; gap: 34px; font-weight: 500; font-size: 17px; }
 .nav a, .foot a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .5s var(--ease); padding-bottom: 3px; }
 .nav a:hover, .foot a:hover, .lang a[aria-current], .foot a[aria-current] { background-size: 100% 1.5px; }
 .bar-end { display: flex; align-items: center; gap: 12px; }
+/* The switch, like on an iPhone: blue half = workshops, rose half = salons. The knob slides, then the other page opens. */
+.flip { display: grid; align-items: center; height: 44px; }
+.flip span { position: relative; display: grid; grid-template-columns: 1fr 1fr; place-items: center; width: 64px; height: 32px; border-radius: 99px; background: linear-gradient(90deg, #2f5bd0 50%, #f0a3b8 50%); }
+.flip span::before { content: ""; position: absolute; left: 2px; top: 2px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); transition: transform .28s var(--ease); }
+.flip .icon { position: relative; width: 18px; height: 18px; color: #fff; transition: color .28s; }
+.flip .icon + .icon { color: #3a0a1f; }
+.flip:not(.is-salon) .icon:first-child { color: #14307f; }
+.flip.is-salon span::before { transform: translateX(32px); }
+.flip.is-moving span::before { transform: translateX(32px); }
+.flip.is-salon.is-moving span::before { transform: none; }
+.flip.is-moving .icon:first-child { color: #fff; }
+.flip.is-salon.is-moving .icon:first-child { color: #14307f; }
 .lang { display: flex; font-weight: 500; font-size: 16px; }
 .lang a { display: grid; place-items: center; min-width: 44px; height: 44px; background: linear-gradient(currentColor, currentColor) 50% 33px / 0 1.5px no-repeat; }
 .lang a[aria-current] { background-size: 22px 1.5px; }
@@ -91,7 +107,8 @@ h2 { font-size: clamp(40px, 5.4vw, 68px); }
 /* ---------- First screen ---------- */
 .scene { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 .hero-in { min-height: 100svh; display: grid; grid-template-rows: auto minmax(150px, 1fr) auto auto; gap: 18px; padding: calc(env(safe-area-inset-top) + 86px) 0 max(24px, env(safe-area-inset-bottom)); }
-.name { font-size: clamp(52px, 17.4vw, 76px); line-height: .92; letter-spacing: -.045em; }
+.name { font-family: "Barlow", sans-serif; font-size: clamp(80px, 27vw, 150px); line-height: .92; letter-spacing: -.045em; margin-left: -.04em; padding-bottom: .12em; }
+.slogan { font-weight: 600; font-size: 27px; line-height: 1.15; letter-spacing: -.025em; }
 .claim { margin-top: 16px; max-width: 31em; font-size: 18px; line-height: 1.42; color: var(--on-lack-2); text-wrap: pretty; }
 .bay { margin: 0 calc(var(--gut) * -.7); touch-action: pan-y; cursor: ew-resize; }
 .acts { display: grid; grid-template-columns: 1fr 1.45fr; gap: 10px; }
@@ -181,7 +198,8 @@ h2 { font-size: clamp(40px, 5.4vw, 68px); }
 .js .about .w:not(.on) { color: #858fab; } /* 3.2:1 on white, enough for text this large */
 
 /* ---------- Contact ---------- */
-.contact { --line: 74%; padding: 100px 0 max(28px, env(safe-area-inset-bottom)); }
+.contact.lack { background: linear-gradient(to bottom, var(--lack), #081437 65%, #040919); }
+.contact { padding: 100px 0 max(28px, env(safe-area-inset-bottom)); }
 .contact .sub { color: var(--on-lack-2); }
 .contact .btn { width: 100%; }
 .ways { margin: 40px 0 28px; border-bottom: 1px solid rgba(255, 255, 255, .22); }
@@ -207,10 +225,22 @@ h2 { font-size: clamp(40px, 5.4vw, 68px); }
 /* iPhone with the browser bars open: keep the whole first screen, buttons included, in view. */
 @media (max-width: 639px) and (max-height: 740px) {
   .hero-in { gap: 14px; padding-top: calc(env(safe-area-inset-top) + 72px); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
-  .name { font-size: clamp(50px, 16.4vw, 70px); }
+  .name { font-size: clamp(76px, 25vw, 104px); }
+  .slogan { font-size: 24px; }
   .claim { margin-top: 12px; font-size: 17px; line-height: 1.36; }
   .acts .btn { min-height: 50px; }
 }
+/* Long Ukrainian words next to each other on a phone */
+@media (max-width: 639px) {
+  html:lang(uk) .acts { grid-template-columns: auto 1fr; gap: 8px; }
+  html:lang(uk) .acts .btn { padding: 0 11px; font-size: 16px; gap: 8px; }
+}
+/* Narrow phones: smaller buttons, on the smallest ones below each other */
+@media (max-width: 379px) {
+  html[lang] .acts { grid-template-columns: auto 1fr; gap: 8px; }
+  html[lang] .acts .btn { padding: 0 10px; font-size: 15px; gap: 7px; }
+}
+@media (max-width: 349px) { html[lang] .acts { grid-template-columns: 1fr; } }
 
 /* ---------- Wider screens ---------- */
 @media (min-width: 640px) {
@@ -223,9 +253,10 @@ h2 { font-size: clamp(40px, 5.4vw, 68px); }
 @media (min-width: 760px) {
   :root { --gut: 40px; }
   .hero-in { min-height: min(100svh, 980px); padding-bottom: 40px; gap: 22px 40px; grid-template: "top top" auto "bay bay" minmax(240px, 1fr) "run acts" auto / 1fr auto; align-items: end; }
-  .hero-top { grid-area: top; display: grid; grid-template-columns: 1fr minmax(0, 27em); gap: 40px; align-items: end; }
-  .name { font-size: clamp(60px, 8.4vw, 116px); }
-  .claim { margin: 0 0 .5em; }
+  .hero-top { grid-area: top; display: grid; grid-template-columns: 1fr minmax(0, 27em); gap: 0 40px; align-items: end; }
+  .name { grid-column: 1; font-size: clamp(110px, 15vw, 200px); }
+  .slogan { grid-column: 1; font-size: clamp(27px, 2.8vw, 40px); }
+  .claim { grid-area: 1 / 2 / span 2; margin: 0 0 .3em; }
   .bay { grid-area: bay; align-self: stretch; margin: 0; }
   .run { grid-area: run; gap: 14px; font-size: 17px; max-width: 640px; }
   .acts { grid-area: acts; }
@@ -254,6 +285,13 @@ h2 { font-size: clamp(40px, 5.4vw, 68px); }
   .steps li.on { border-color: var(--ink); color: var(--ink); transition-delay: 0s; }
   .again { justify-self: start; align-self: start; margin: 14px 0 0; padding: 0; }
 }
+
+/* Between the pages: the new one is wiped in, from the left here and from the right for salons (salon.css). */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: wipe-in .8s cubic-bezier(.45, 0, .2, 1); mix-blend-mode: normal; }
+}
+@keyframes wipe-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
 /* Reduced motion: nothing travels across the screen, but fades, the light on the car and the demo still play. */
 @media (prefers-reduced-motion: reduce) {
